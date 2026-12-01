@@ -5,3 +5,7 @@ anubis_checksum: "sha256:092f92b1710ee2eb208f019733f6ce06cbc041884272340bea13635
 anubis_metrics_bind: ":9103"
 anubis_metrics_username: "prometheus"
 anubis_metrics_password: "Secret"
+
+# Optional persistent JWT signing key: 32-byte ed25519 seed as 64 hex chars
+# (`openssl rand -hex 32`), vaulted. Unset = new random key per restart.
+# anubis_ed25519_private_key_hex: !vault |
