@@ -109,6 +109,16 @@ www.noisebridge.net {
 	}
 	{{ noisebridge_caddy_secure_header }}
 
+	# HTTP/3 0-RTT: serve safe methods as early data, 425 the rest (RFC 8470, RFC 9110 §9.2.1).
+	# Caddy context: caddy#6427, #6936, #7481; full rationale in this block's commit message.
+	@early_data_unsafe {
+		tls early_data
+		not method GET HEAD OPTIONS
+	}
+	handle @early_data_unsafe {
+		respond 425
+	}
+
 	# Anubis challenge assets (served directly from Anubis)
 	handle /.within.website/* {
 		reverse_proxy unix//run/anubis/anubis.sock
