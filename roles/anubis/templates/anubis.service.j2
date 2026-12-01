@@ -19,6 +19,9 @@ Environment=DIFFICULTY={{ anubis_difficulty }}
 {% if anubis_cookie_domain is defined %}
 Environment=COOKIE_DOMAIN={{ anubis_cookie_domain }}
 {% endif %}
+{% if anubis_ed25519_private_key_hex is defined %}
+Environment=ED25519_PRIVATE_KEY_HEX_FILE=/etc/anubis/ed25519.key
+{% endif %}
 {% if anubis_webmaster_email is defined %}
 Environment=WEBMASTER_EMAIL={{ anubis_webmaster_email }}
 {% endif %}

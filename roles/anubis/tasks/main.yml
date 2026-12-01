@@ -78,6 +78,21 @@
     mode: "0644"
   notify: Restart anubis
 
+# A fixed signing key keeps issued challenge cookies valid across restarts;
+# without one Anubis generates a fresh key each start and every visitor
+# must solve the challenge again. Read from a file, not Environment=,
+# so it stays out of `systemctl show` (readable by any local user).
+- name: Deploy anubis ed25519 signing key
+  ansible.builtin.copy:
+    content: "{{ anubis_ed25519_private_key_hex }}\n"
+    dest: /etc/anubis/ed25519.key
+    owner: anubis
+    group: anubis
+    mode: "0600"
+  no_log: true
+  when: anubis_ed25519_private_key_hex is defined
+  notify: Restart anubis
+
 - name: Create anubis systemd service
   ansible.builtin.template:
     src: anubis.service.j2
