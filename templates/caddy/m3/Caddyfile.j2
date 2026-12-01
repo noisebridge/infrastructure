@@ -111,11 +111,7 @@ www.noisebridge.net {
 
 	# Anubis challenge assets (served directly from Anubis)
 	handle /.within.website/* {
-		reverse_proxy unix//run/anubis/anubis.sock {
-			header_up X-Real-IP {remote_host}
-			header_up X-Forwarded-For {remote_host}
-			header_up X-Forwarded-Proto {scheme}
-		}
+		reverse_proxy unix//run/anubis/anubis.sock
 	}
 
 	# Adminer - bypass Anubis, requires GitHub auth
@@ -132,9 +128,6 @@ www.noisebridge.net {
 
 	# All other traffic goes through Anubis
 	reverse_proxy unix//run/anubis/anubis.sock {
-		header_up X-Real-IP {remote_host}
-		header_up X-Forwarded-For {remote_host}
-		header_up X-Forwarded-Proto {scheme}
 		header_up Host {host}
 	}
 }
