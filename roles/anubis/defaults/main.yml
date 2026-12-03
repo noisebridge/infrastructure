@@ -1,6 +1,12 @@
 ---
-anubis_version: "1.27.0"
-anubis_checksum: "sha256:092f92b1710ee2eb208f019733f6ce06cbc041884272340bea13635a4515c357"
+anubis_version: "1.28.2"
+# export VERSION="1.28.2"
+# curl -sL \
+#  -H "Accept: application/vnd.github+json" \
+#  -H "X-GitHub-Api-Version: 2026-03-10" \
+#  "https://api.github.com/repos/TecharoHQ/anubis/releases/tags/v${VERSION}" \
+#  | jq -r ".assets[] | select(.name == \"anubis-${VERSION}-linux-amd64.tar.gz\") | .digest"
+anubis_checksum: "sha256:69fa671d5438e4f54a50128228cf8c901611fea0ef5b25ad33f8514d8d24fe13"
 
 anubis_metrics_bind: ":9103"
 anubis_metrics_username: "prometheus"
